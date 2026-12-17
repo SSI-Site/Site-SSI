@@ -2,39 +2,58 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 import styled from 'styled-components';
-import Meta from '../src/infra/Meta';
+import Meta from '../src/infra/seo/Meta';
 import Image from 'next/image';
+import CountUp from 'react-countup';
 
 // images
-import bgMobile from '../public/images/partnerships/photos/bg_mobile.png';
-import bgDesktop from '../public/images/partnerships/photos/bg_desktop.png';
-import logoInstagram from '../public/images/partnerships/icons/logo_instagram.svg';
-import logoLinkedin from '../public/images/partnerships/icons/logo_linkedin.svg';
-import logoInPerson from '../public/images/partnerships/icons/logo_inPerson.svg';
-import CountUp from 'react-countup';
+import bgMobile from '../public/images/partnerships/photos/bg_mobile.jpg';
+import bgDesktop from '../public/images/partnerships/photos/bg_desktop.jpg';
 import imgMotivation from '../public/images/partnerships/photos/motivation.png';
 import imgPhotosExperience from '../public/images/partnerships/photos/experience.png';
-import imgGroupExperience from '../public/images/partnerships/photos/experience2.png';
+import imgGroupExperience from '../public/images/partnerships/photos/experience2.jpg';
 
-import logoPartner from '../public/images/partnerships/icons/partner_icon.svg';
-import logoSupporter from '../public/images/partnerships/icons/supporter_icon.svg';
+// dark mode: icons
+import logoInstagram from '../public/images/partnerships/icons/logo_instagram_dark.svg';
+import logoLinkedin from '../public/images/partnerships/icons/logo_linkedin_dark.svg';
+import logoInPerson from '../public/images/partnerships/icons/logo_inPerson_dark.svg';
+import logoPartner from '../public/images/partnerships/icons/partner_icon_dark.svg';
+import logoSupporter from '../public/images/partnerships/icons/supporter_icon_dark.svg';
 
-import detailBottonMobile from '../public/images/partnerships/details/detail_botton_mobile.svg';
-import detailUpMobile from '../public/images/partnerships/details/detail_up_mobile.svg';
+// dark mode: details
+import detailBottonMobile from '../public/images/partnerships/details/detail_botton_mobile_dark.svg';
+import detailUpMobile from '../public/images/partnerships/details/detail_up_mobile_dark.svg';
+import detailBottonDesktop from '../public/images/partnerships/details/detail_botton_desktop_dark.svg';
+import detailUpDesktop from '../public/images/partnerships/details/detail_up_desktop_dark.svg';
 
-import detailBottonDesktop from '../public/images/partnerships/details/detail_botton_desktop.svg';
-import detailUpDesktop from '../public/images/partnerships/details/detail_up_desktop.svg';
+// light mode: icons
+import logoInstagramLight from '../public/images/partnerships/icons/logo_instagram_light.svg';
+import logoLinkedinLight from '../public/images/partnerships/icons/logo_linkedin_light.svg';
+import logoInPersonLight from '../public/images/partnerships/icons/logo_inPerson_light.svg';
+import logoPartnerLight from '../public/images/partnerships/icons/partner_icon_light.svg';
+import logoSupporterLight from '../public/images/partnerships/icons/supporter_icon_light.svg';
+
+//light mode: details
+import detailBottonMobileLight from '../public/images/partnerships/details/detail_botton_mobile_light.svg';
+import detailUpMobileLight from '../public/images/partnerships/details/detail_up_mobile_light.svg';
+import detailBottonDesktopLight from '../public/images/partnerships/details/detail_botton_desktop_light.svg';
+import detailUpDesktopLight from '../public/images/partnerships/details/detail_up_desktop_light.svg';
 
 // components
-import Button from '../src/components/Button';
+import Button from '../src/components/ui/Button';
+import PartnerCarousel from '../src/components/features/partners/PartnerCarousel';
+
+// Data
+import { socials } from '../data/socials';
 
 
 
 const partnerships = () => {
-    <Meta title='Para Empresas | Semana de Sistemas de Informação'
-        description=''
-        keywords=''
-    /> // TODO: preencher descrição e keywords
+    <Meta 
+        title='Para Empresas | Semana de Sistemas de Informação'
+        description='Conecte sua empresa aos talentos de tecnologia da USP. Conheça nossos planos de patrocínio e apoio na Semana de Sistemas de Informação.'
+        keywords='patrocínio ssi, parcerias tecnologia usp, recrutamento tech, semana de sistemas de informação, talentos ti, estágio tecnologia usp, branding universitário'
+    />
 
     return (
         <>
@@ -52,9 +71,9 @@ const partnerships = () => {
                             Impacte quem está pronto para transformar o mercado e <strong>conquiste hoje os talentos de amanhã</strong>
                         </p>
                     </div>
-                    <a href="/404">
+                    <a href={socials.parcerias.landing} target="_blank" rel="noopener noreferrer">
                         <Button>
-                            <b>Quero marcar presença no evento</b>
+                            <strong>Quero marcar presença no evento</strong>
                         </Button>
                     </a>
                 </div>
@@ -89,40 +108,72 @@ const partnerships = () => {
             </MotivationSection>
 
             {/* Seção onde a logo de todos os parcerios rodam em um carrossel */}
-            <SponsorsSection>
-                {/* TODO: Criar um componente de carrossel com as logos dos patrocinadores */}
+            <SponsorsSection> 
+                <section className='partnerCarousel'>
+                    {/* Uso do componente PartnerCarousel */}
+                    <PartnerCarousel />
+                </section>
             </SponsorsSection>
 
             {/* Seção onde tem os planos de patrocínio e o que cada um oferece, com um botões para entrar em contato */}
             <PlansSection>
                 <div className='parceiro'>
-                    <div className='imgMobile'> 
-                        <Image
-                            src={detailUpMobile}
-                            alt='detalhes'
-                            width={197}
-                            height={56}
-                        />
-                    </div>
-                    <div className='imgDesktop'> 
-                        <Image
-                            src={detailUpDesktop}
-                            alt='detalhes'
-                            width={248}
-                            height={352}
-                        />
-                    </div>
+                
+                    <AdaptiveImageWrapper>
+                        <div className='imgMobile'>
+                            <Image
+                                src={detailUpMobile}
+                                alt='detalhes'
+                                className='show-dark'
+                                width={197}
+                                height={56}
+                            />
+                            <Image
+                                src={detailUpMobileLight}
+                                alt='detalhes'
+                                className='show-light'
+                                width={197}
+                                height={56}
+                            />
+                        </div>
+
+                        <div className='imgDesktop'> 
+                            <Image
+                                src={detailUpDesktop}
+                                alt='detalhes'
+                                className='show-dark'
+                                width={248}
+                                height={352}
+                            />
+                            <Image
+                                src={detailUpDesktopLight}
+                                alt='detalhes'
+                                className='show-light'
+                                width={248}
+                                height={352}
+                            />
+                        </div>
+                    </AdaptiveImageWrapper>
 
                     <div className='cardParceiro'>
                         <div className ='title'>
                             <h4>Parceiro</h4>
-                            <Image
-                                src={logoPartner}
-                                alt='logo'
-                                width={19}
-                                height={21}
-                                className='logoParceiro'
-                            />
+                            <AdaptiveImageWrapper>
+                                <Image
+                                    src={logoPartner}
+                                    alt='logo'
+                                    width={19}
+                                    height={21}
+                                    className='logoParceiro show-dark'
+                                />
+                                <Image
+                                    src={logoPartnerLight}
+                                    alt='logo'
+                                    width={19}
+                                    height={21}
+                                    className='logoParceiro show-light'
+                                />
+                            </AdaptiveImageWrapper>
                         </div>
                         <div className='info-text'>
                             <p>
@@ -144,40 +195,68 @@ const partnerships = () => {
                             </p>
                         </div>
                         
-                        <Link href="/404" passHref legacyBehavior>
+                        <a href={socials.parcerias.planos} target="_blank" rel="noopener noreferrer">
                             <Button>
-                                <b>Confira os planos</b>
+                                <strong>Confira os planos</strong>
                             </Button>
-                        </Link>
+                        </a>
                     </div>
                 </div>
 
                 <div className='apoiador'>
-                    <div className='imgMobileApoiador'>
-                        <Image
-                            src={detailBottonMobile}
-                            alt='detalhes'
-                            width={157}
-                            height={56}
-                        />
-                    </div>
-                    <div className='imgDesktopApoiador'>
-                        <Image
-                            src={detailBottonDesktop}
-                            alt='detalhes'
-                            width={248}
-                            height={248}
-                        />
-                    </div>
+                    <AdaptiveImageWrapper>
+                        <div className='imgMobileApoiador'>
+                            <Image
+                                src={detailBottonMobile}
+                                alt='detalhes'
+                                className='show-dark'
+                                width={157}
+                                height={56}
+                            />
+                            <Image
+                                src={detailBottonMobileLight}
+                                alt='detalhes'
+                                className='show-light'
+                                width={157}
+                                height={56}
+                            />
+                        </div>
+                        <div className='imgDesktopApoiador'>
+                            <Image
+                                src={detailBottonDesktop}
+                                alt='detalhes'
+                                className='show-dark'
+                                width={248}
+                                height={248}
+                            />
+                            <Image
+                                src={detailBottonDesktopLight}
+                                alt='detalhes'
+                                className='show-light'
+                                width={248}
+                                height={248}
+                            />
+                        </div>
+                    </AdaptiveImageWrapper>
+
                     <div className='cardApoiador'>
                         <div className ='title'>
-                            <Image
-                                src={logoSupporter}
-                                alt='logo'
-                                width={19}
-                                height={21}
-                                className = 'logoApoiador'
-                            />
+                            <AdaptiveImageWrapper>
+                                <Image
+                                    src={logoSupporter}
+                                    alt='logo'
+                                    width={19}
+                                    height={21}
+                                    className = 'logoApoiador show-dark'
+                                />
+                                <Image
+                                    src={logoSupporterLight}
+                                    alt='logo'
+                                    width={19}
+                                    height={21}
+                                    className = 'logoApoiador show-light'
+                                />
+                            </AdaptiveImageWrapper>
                             <h4>Apoiador</h4>
                         </div>
                         <div className='info-text'>
@@ -192,11 +271,11 @@ const partnerships = () => {
                                 Garantimos o alcance e fortalecimento da marca.   
                             </p>
                         </div>
-                        <Link href="/404" passHref legacyBehavior>
+                        <a href={socials.parcerias.apoio} target="_blank" rel="noopener noreferrer">
                             <Button>
-                                <b>Agende uma conversa</b>
+                                <strong>Agende uma conversa</strong>
                             </Button>
-                        </Link>
+                        </a>
                     </div>
                 </div>
             </PlansSection>
@@ -210,7 +289,7 @@ const partnerships = () => {
                 <div className='our-numbers-icons'>
                     <div className='icon-group'>
                         <picture>
-                            <source srcSet={logoInstagram} media='(prefers-color-scheme: dark)' />
+                            <source srcSet={logoInstagramLight} media='(prefers-color-scheme: light)' />
                             <Image
                                 src={logoInstagram}
                                 alt="Icone do instagram"
@@ -272,7 +351,7 @@ const partnerships = () => {
 
                     <div className='icon-group'>
                         <picture>
-                            <source srcSet={logoLinkedin} media='(prefers-color-scheme: dark)' />
+                            <source srcSet={logoLinkedinLight} media='(prefers-color-scheme: light)' />
                             <Image
                                 src={logoLinkedin}
                                 alt="Icone do Linkedin"
@@ -335,7 +414,7 @@ const partnerships = () => {
 
                     <div className='icon-group'>
                         <picture>
-                            <source srcSet={logoInPerson} media='(prefers-color-scheme: dark)' />
+                            <source srcSet={logoInPersonLight} media='(prefers-color-scheme: light)' />
                             <Image
                                 src={logoInPerson}
                                 alt="Icone do instagram"
@@ -393,7 +472,6 @@ const partnerships = () => {
                         <p>Público interessado e participativo, interações frequentes</p>
                     </div>
                 </div>
-                {/* TODO: Aplicar efeito de numeros crecendo igual na home esse efeito já existe */}
             </OurNumbersSection>
 
             {/* Seção que descreve como acontece a SSI, dias, periodos, temas abordados, etc */}
@@ -424,10 +502,10 @@ const partnerships = () => {
                             height={157.5}
                             className='experienceGroupPhoto'
                         />
-                        <p className='experienceInfo'>A Semana de Sistemas de Informação 2026 ocorrerá <strong>entre os dias 24 e 28 de agosto.</strong></p>
-                        <a href="/404" target="_blank" rel="noopener noreferrer">
+                        <p className='experienceInfo'>A Semana de Sistemas de Informação 2026 ocorrerá <strong>entre os dias 24 e 28 de agosto</strong>!!!</p>
+                        <a href={socials.parcerias.experiencia} target="_blank" rel="noopener noreferrer">
                             <Button>
-                                <b>Quero marcar presença no evento</b>
+                                <strong>Quero marcar presença no evento</strong>
                             </Button>
                         </a>
                     </div>
@@ -449,6 +527,8 @@ const LandingSection = styled.section`
 
     margin-top: -5rem;
     padding: 10rem 1rem 5rem 1rem;
+
+    color: var(--content-neutrals-fixed-white);
     
     .landingSection { 
         display: flex;
@@ -461,7 +541,6 @@ const LandingSection = styled.section`
             font-size: 2rem; 
             line-height: 2.5rem;
             text-align: center;
-            
         }
 
         .landingSectionText {
@@ -537,7 +616,7 @@ const MotivationSection = styled.section`
         h4 {
             font-weight: 400;
             strong{
-                background: linear-gradient(90deg, #4A148C 0%, #310C61 100%);
+                background: var(--brand-purple-900);
                 padding: 1px 4px; 
             }
         }
@@ -591,6 +670,23 @@ const MotivationSection = styled.section`
 `
 
 const SponsorsSection = styled.section`
+    display: flex;
+    padding: 1.5rem 0rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+
+    border-top: 1px solid var(--outline-neutrals-secondary, #999);
+    border-bottom: 1px solid var(--outline-neutrals-secondary, #999);
+
+    .partnerCarousel {
+        padding: 0;
+    }
+    
+    @media(min-width: 1000px) {
+        padding: 3rem 0rem;
+    }
     
 `
 
@@ -608,9 +704,6 @@ const PlansSection = styled.section`
         flex-direction: column;
         gap: 1.5rem;
 
-        .imgDesktop{
-            display: none;
-        }
 
         .cardParceiro {
             display: flex;
@@ -654,15 +747,13 @@ const PlansSection = styled.section`
         }    
     }
 
+    
+
     .apoiador {
         display: flex;
         flex-direction: column;
         align-items: flex-end;
         gap: 1.5rem;
-
-        .imgDesktopApoiador {
-            display: none;
-        }
 
         .cardApoiador{
             display: flex;
@@ -710,14 +801,6 @@ const PlansSection = styled.section`
             justify-content: space-between;
             padding: 1.5rem;
 
-            .imgMobile {
-                display: none;
-            }
-
-            .imgDesktop{
-                display: block;
-            }
-
             .cardParceiro{
                 padding: 2.25rem;
                 width: 49.25rem;
@@ -726,10 +809,6 @@ const PlansSection = styled.section`
 
                 .title{
                     gap: 1.5rem;
-                    .logoParceiro{
-                        width: 2.5rem;
-                        height: 2.75rem;
-                    }
                 }
 
                 .info-text {
@@ -739,8 +818,6 @@ const PlansSection = styled.section`
                     }
                 }
             }
-
-
         }
 
         .apoiador {
@@ -756,10 +833,6 @@ const PlansSection = styled.section`
 
                 .title {
                     gap: 1.5rem;
-                    .logoApoiador{
-                        width: 2.43569rem;
-                        height: 2.75rem;
-                    }
                 }
 
                 .info-text {
@@ -769,18 +842,85 @@ const PlansSection = styled.section`
                     }
                 }
             }
-
-            .imgDesktopApoiador{
-                display: block;
-            }
-
-            .imgMobileApoiador {
-                display: none;
-            }
         }
     }
 
 `
+
+/* Esse wrapper serve para selecionar as Image que aparecerá para o usuário, dependendo do tema*/
+const AdaptiveImageWrapper = styled.div`
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    .show-light {
+        display: block; /* Padrão: Modo Claro exibe Light */
+    }
+    .show-dark {
+        display: none;  /* Padrão: Modo Claro esconde Dark */
+    }
+
+
+    /* Media responsável pela escolha de cores */
+    @media (prefers-color-scheme: dark) {
+        .show-light {
+            display: none;  /* Modo Escuro esconde Light */
+        }
+        .show-dark {
+            display: block; /* Modo Escuro exibe Dark */
+        }
+    }
+
+    /* Esse wrapper serve para selecionar as Image que aparecerá para o usuário*/
+    
+    .imgMobile {
+        display: block;
+    }
+    
+    .imgDesktop {
+        display: none;
+        
+    }
+    
+    .imgDesktopApoiador{
+        display: none;
+    }
+    
+    .imgMobileApoiador {
+        display: block;
+    }
+
+    /* Media responsavel por alterar as imagens visíveis*/ 
+    @media (min-width: 1100px) {
+        .imgMobile {
+            display: none;
+        }
+            
+        .imgDesktop {
+            display: block;
+        }
+
+        .imgDesktopApoiador{
+            display: block;
+        }
+
+        .imgMobileApoiador {
+            display: none;
+        }
+
+        /* Ajuste de tamanho das logos para telas maiores */
+        
+        .logoApoiador{
+            width: 2.43569rem;
+            height: 2.75rem;
+        }
+            
+        .logoParceiro{
+            width: 2.5rem;
+            height: 2.75rem;
+        }
+    }
+`;
 
 const OurNumbersSection = styled.section`
     background: var(--background-neutrals-secondary, #333);
@@ -793,6 +933,7 @@ const OurNumbersSection = styled.section`
     gap: 1.5rem;
     
     .our-numbers-title{
+        color: var(--content-neutrals-fixed-white);
         background: linear-gradient(90deg, var(--background-brand-primary, #9638FF) 0%, #5A2299 100%);
         display: flex;
         width: fit-content;
@@ -906,6 +1047,7 @@ const ExperienceSection = styled.section`
     }
 
     .experienceTitle {
+        color: var(--content-neutrals-fixed-white);
         display: flex;
         padding: 0.75rem 1.5rem;
         justify-content: center;

@@ -1,50 +1,59 @@
-import Meta from '../src/infra/Meta';
+import Meta from '../src/infra/seo/Meta';
 import styled from 'styled-components';
 import { useState, useEffect } from 'react';
 
 // Components
-import PalestranteCard from '../src/components/PalestranteCard';
-import LoadingSvg from '../public/loading.svg'
+import PalestranteCard from '../src/components/features/speakers/PalestranteCard';
+import LoadingSvg from '../public/images/ui/loading.svg'
 
 //saphira
 import saphira from '../services/saphira';
 import Image from 'next/image';
+
+import { eventDetails } from '../data/eventDetails'; 
+import useAvailableWidth from '../hooks/useAvailableWidth';
+
+// TEMPORÁRIO
+import { LinkedInLogo, InstagramLogo, YouTubeLogo } from '../src/components/ui/SocialMediaLogos';
 
 const Palestrantes = () => {
     const [isLoading, setIsLoading] = useState(false)
     const [speakers, setSpeakers] = useState([])
 
     const getSpeakers = async() => {
-      setIsLoading(true)
-      try{
-        const { data } = await saphira.getSpeakers()
-        if (data) setSpeakers(data)
-      }
-      catch(err){
-        console.log("Houve um erro na hora de obter os dados dos palestrantes:", err)
-      }
-      finally{
-        setIsLoading(false)
-      }
+        setIsLoading(true)
+        try{
+            const { data } = await saphira.getSpeakers()
+            if (data) setSpeakers(data)
+        }
+        catch(err){
+            console.log("Houve um erro na hora de obter os dados dos palestrantes:", err)
+        }
+        finally{
+            setIsLoading(false)
+        }
     }
 
     useEffect(() => {
-      getSpeakers()
+        getSpeakers()
     }, [])
+
+    // Hook customizado para obter o width disponível do componente das bolinhas
+    const { componentRef, availableWidth } = useAvailableWidth(speakers, '.dots-wrapper');
 
     return (
         <PalestrantesContainer>
           <Meta title='Palestrantes | Semana de Sistemas de Informação' 
-          description = 'Conheça os palestrantes da SSI 2025! Referências em tecnologia, inovação e mercado de TI que compartilharão suas experiências com o público.'
-          keywords='palestrantes SSI, especialistas em TI, convidados SSI 2025, nomes da tecnologia, profissionais da tecnologia, lideranças em TI, conferencistas SSI, oradores evento TI'
+          description = {`Conheça os palestrantes da SSI ${eventDetails.year}! Referências em tecnologia, inovação e mercado de TI que compartilharão suas experiências com o público.`}
+          keywords={`palestrantes SSI, especialistas em TI, convidados SSI ${eventDetails.year}, nomes da tecnologia, profissionais da tecnologia, lideranças em TI, conferencistas SSI, oradores evento TI`}
           />
-          <PalestrantesWrapper>
+          <PalestrantesWrapper ref={componentRef}>
             <h1>Palestrantes</h1>
 
           {
             !isLoading && speakers.sort((a, b) => a.name.localeCompare(b.name)).map((speaker) => {
               return(
-                <PalestranteCard key = {speaker.id} palestrante={speaker}/>
+                <PalestranteCard key = {speaker.id} palestrante={speaker} availableWidth={availableWidth}/>
               )
             })
           }
@@ -77,6 +86,9 @@ const PalestrantesWrapper = styled.div`
     max-width: 1328px; // MATCH WEBSITE PATTERN
     gap: 1.5rem;
 
+    h1 {
+        font: 700 3rem/3.5rem 'AT Aero Bold';
+    }
 `
 
 const Loading = styled.div`
@@ -84,6 +96,7 @@ const Loading = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 80vh;
 
   img{
     max-width: 100%;
