@@ -49,14 +49,14 @@ import { socials } from '../data/socials';
 
 
 const partnerships = () => {
-    <Meta 
-        title='Para Empresas | Semana de Sistemas de Informação'
-        description='Conecte sua empresa aos talentos de tecnologia da USP. Conheça nossos planos de patrocínio e apoio na Semana de Sistemas de Informação.'
-        keywords='patrocínio ssi, parcerias tecnologia usp, recrutamento tech, semana de sistemas de informação, talentos ti, estágio tecnologia usp, branding universitário'
-    />
-
     return (
         <>
+            <Meta 
+                title='Para Empresas | Semana de Sistemas de Informação'
+                description='Conecte sua empresa aos talentos de tecnologia da USP. Conheça nossos planos de patrocínio e apoio na Semana de Sistemas de Informação.'
+                keywords='patrocínio ssi, parcerias tecnologia usp, recrutamento tech, semana de sistemas de informação, talentos ti, estágio tecnologia usp, branding universitário'
+            />
+
             {/* Seção incial da pagina onde tem uma frase de impacto e um botão para entrar em contato */}
             <LandingSection>
                 <div className='landingSection'>

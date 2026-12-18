@@ -3,7 +3,7 @@ const contactEmail = "giovanna.antunes@usp.br, enzobmattos@usp.br";
 
 export const socials = {
   instagram: "https://www.instagram.com/semanadesi/",
-  linkedin: "https://www.linkedin.com/company/semandesi",
+  linkedin: "https://www.linkedin.com/company/semanadesi",
   youtube: "https://www.youtube.com/@semanadesi",
   
   // Objeto dedicado aos links de e-mail da página para empresas
